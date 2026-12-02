@@ -10,6 +10,17 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  Future<String> getUsername() async {
+    await Future.delayed(Duration(seconds: 2));
+    return "AK";
+  }
+
+  Stream<String> getUsernameUpdates() async* {
+    for (int i = 0; i < 5; i++) {
+      await Future.delayed(Duration(seconds: 1));
+      yield "AK $i";
+    }
+  }
   @override
   Widget build(BuildContext context) {
     // This is Home page changes by ABC Devs
@@ -23,15 +34,58 @@ class _HomePageState extends State<HomePage> {
           const Center(
             child: Text('Welcome to the Home Page!'),
           ),
-          Container(
-            width: 100.w,
-            height: 100.h,
-            decoration: BoxDecoration(
-              color: Colors.blue,
-              borderRadius: BorderRadius.circular(10.r),
-            ),
-            child:Text('AK', style: TextStyle(color: Colors.white,fontSize: 20.sp,),),
+
+          FutureBuilder(
+            future: getUsername(),
+            builder: (context, AsyncSnapshot<String> asyncSnapshot) {
+              if (asyncSnapshot.connectionState == ConnectionState.waiting) {
+                return const CircularProgressIndicator();
+              } else if (asyncSnapshot.hasError) {
+                return Text('Error: ${asyncSnapshot.error}');
+              } else if (!asyncSnapshot.hasData) {
+                return const Text('No data available');
+              }
+              return Container(
+                width: 100.w,
+                height: 100.h,
+                decoration: BoxDecoration(
+                  color: Colors.blue,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Text(
+                  asyncSnapshot.data ?? '',
+                  style: TextStyle(color: Colors.white, fontSize: 20.sp),
+                ),
+              );
+            },
           ),
+          SizedBox(height: 20.h),
+
+          StreamBuilder(
+            stream: getUsernameUpdates(),
+            builder: (context, asyncSnapshot) {
+              if (asyncSnapshot.connectionState == ConnectionState.waiting) {
+                return const CircularProgressIndicator();
+              } else if (asyncSnapshot.hasError) {
+                return Text('Error: ${asyncSnapshot.error}');
+              } else if (!asyncSnapshot.hasData) {
+                return const Text('No data available');
+              }
+              return Container(
+                width: 100.w,
+                height: 100.h,
+                decoration: BoxDecoration(
+                  color: Colors.blue,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Text(
+                  asyncSnapshot.data ?? '',
+                  style: TextStyle(color: Colors.white, fontSize: 20.sp),
+                ),
+              );
+            },
+          ),
+          SizedBox(height: 20.h),
           ElevatedButton(
             onPressed: () {
               Navigator.pushNamed(context, AppRoutes.notification);

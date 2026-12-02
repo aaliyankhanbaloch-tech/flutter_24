@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "47491947821",
+    "firebase_url": "https://flutter-24-3c572-default-rtdb.firebaseio.com",
+    "project_id": "flutter-24-3c572",
+    "storage_bucket": "flutter-24-3c572.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:47491947821:android:129896a95ca30b7fd747a4",
+        "android_client_info": {
+          "package_name": "com.example.flutter_24"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBcP6WyIF4IsMx8Yeud0YY_-BaOJ1gHJuE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
